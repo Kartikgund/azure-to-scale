@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure to Scale — Visual Cloud & AZ-900 Learning Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body class="protected-surface studio-ambient bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+
+  <!-- Protection Toast -->
+  <div id="protectToast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white text-xs font-medium shadow-xl border border-sky-500/30 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+    <span id="protectToastMsg">Protected Study Mode — Content copying is disabled.</span>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-center gap-2.5">
+      <button id="mobileMenuBtn" aria-label="Open Curriculum" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-2 cursor-pointer" id="mobileHomeBtn">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white font-mono font-bold text-xs shadow-sm">Az</span>
+        <span class="font-bold text-sm tracking-tight">Azure to Scale</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="openGlossaryMobile" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">ABC Glossary</button>
+      <span id="mobileProgressBadge" class="text-xs font-mono px-2 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">0/15</span>
+      <button id="themeToggleMobile" aria-label="Toggle Theme" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Left Learning Journey Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5 cursor-pointer" id="brandHomeBtn">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-sm">
+              Az
+            </div>
+            <div>
+              <div class="font-bold text-sm tracking-tight leading-none">Azure to Scale</div>
+              <div class="text-[11px] font-mono text-slate-400 mt-0.5">Zero-to-Cloud Visual Studio</div>
+            </div>
+          </div>
+          <button id="themeToggleDesktop" aria-label="Toggle Theme" class="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+
+        <!-- Course Progress Bar -->
+        <div class="bg-slate-100 dark:bg-slate-950/80 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-medium text-slate-600 dark:text-slate-300">Learning Path</span>
+            <span id="progressText" class="font-mono font-semibold text-sky-600 dark:text-sky-400">0/15 Completed</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Start & Glossary Triggers -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="navWelcomeBtn" class="px-2.5 py-2 rounded-xl text-left text-[11px] font-semibold border transition-all flex items-center gap-1.5">
+            <span>🧭</span>
+            <span class="truncate">Start Here</span>
+          </button>
+          <button id="openGlossaryDesktop" class="px-2.5 py-2 rounded-xl text-left text-[11px] font-semibold border border-indigo-500/25 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/15 transition-all flex items-center gap-1.5">
+            <span>📖</span>
+            <span class="truncate">Jargon Decoder</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Act Curriculum Tree -->
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+        <!-- Injected dynamically -->
+      </nav>
+
+      <!-- Capstone & Labs Footer -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 space-y-1.5">
+        <div class="px-2 pb-0.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">Interactive Labs & Exam</div>
+        <button id="navSandboxBtn" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80">
+          <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-semibold">Cloud Cost & SLA Lab</div>
+            <div class="text-[10px] text-slate-500 truncate">Interactive Architecture Sandbox</div>
+          </div>
+        </button>
+
+        <button id="navQuizBtn" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-semibold">Module 15: Full Exam</div>
+            <div class="text-[10px] text-slate-500 truncate">20-Question AZ-900 Simulator</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="flex-1 min-w-0 flex flex-col">
+
+      <!-- ==================== VIEW 0: ZERO-TO-CLOUD WELCOME PRIMER ==================== -->
+      <section id="welcomeView" class="flex-1 max-w-[1260px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <div class="relative overflow-hidden rounded-3xl border border-sky-500/25 bg-gradient-to-br from-sky-500/12 via-white to-indigo-500/12 dark:from-sky-950/70 dark:via-slate-900/95 dark:to-indigo-950/60 p-6 sm:p-10 shadow-lg shadow-sky-950/5">
+          <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl"></div>
+          <div class="relative max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+              Zero Prior Cloud Knowledge Required
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              Never touched the cloud before? <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">Start right here.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Every module in <strong>Azure to Scale</strong> follows a clear 3-step rhythm: inspect the <strong>Cloud Blueprint</strong> on an interactive canvas, connect it to an <strong>Easy Story</strong>, and verify with a <strong>Quick Check</strong>.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button id="startFirstModuleBtn" class="px-5 py-3 rounded-2xl text-sm font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                <span>Start Module 1: What is the Cloud?</span>
+                <span>→</span>
+              </button>
+              <button id="welcomeOpenGlossaryBtn" class="px-4 py-3 rounded-2xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
+                Decode Cloud Words First
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 60-Second Mental Model Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-5 space-y-2.5 hover:border-sky-500/40 hover:-translate-y-0.5 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/12 border border-sky-500/20 flex items-center justify-center text-xl">🔌</div>
+            <h2 class="font-bold text-base">1. Cloud = Electricity Grid</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              You don't build a power plant in your backyard just to turn on a lamp. Cloud lets you plug into Microsoft's giant computer grid and pay only for the minutes you use.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-5 space-y-2.5 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/12 border border-indigo-500/20 flex items-center justify-center text-xl">🍕</div>
+            <h2 class="font-bold text-base">2. Service Models = Pizza Night</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Cook from scratch (On-Premises), rent a kitchen (IaaS), order delivery (PaaS), or dine out (SaaS). The more you outsource, the less cleanup you do.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-5 space-y-2.5 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center text-xl">🏙️</div>
+            <h2 class="font-bold text-base">3. Azure = A Global Tech City</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Regions are cities, Availability Zones are separate buildings with backup generators, VNets are private gated roads, and Entra ID is the security badge office.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual 3-Act Learning Roadmap -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold">Your 3-Act Visual Roadmap (15 Modules)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Click any act or module card to jump directly into its interactive canvas.</p>
+            </div>
+            <span class="text-xs font-mono text-sky-500">Aligned with Microsoft AZ-900</span>
+          </div>
+          <div id="welcomeRoadmapGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 1: INTERACTIVE MODULE LESSON STAGE ==================== -->
+      <section id="lessonView" class="hidden flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+        <!-- Module Header Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="lessonDomainBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                Act I: Cloud Concepts
+              </span>
+              <span id="lessonDifficultyBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                Start Here
+              </span>
+              <span id="lessonTimeBadge" class="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
+                3 min
+              </span>
+            </div>
+            <h1 id="lessonTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              1. What is cloud computing?
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="openLessonQuizBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="openLessonQuizLabel">Exam Question</span>
+            </button>
+            <button id="markCompleteBtn" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span id="markCompleteText">Mark Completed</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Stage: Left Interactive Blueprint Canvas | Right 3-Mode Story & Concept Deck -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left 7 Cols: Interactive Visual Stage + Interactive Controls + Scrubber -->
+          <div class="xl:col-span-7 flex flex-col gap-3">
+            <div id="svgStageWrapper" class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 blueprint-grid overflow-hidden shadow-md shadow-slate-950/5">
+              <!-- Canvas Top Telemetry Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-slate-950/70 backdrop-blur-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span id="canvasBlueprintLabel" class="text-[11px] font-mono font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wider">ARCHITECTURE DIAGRAM</span>
+                </div>
+                <span id="canvasLiveMetric" class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                  Interactive Canvas
+                </span>
+              </div>
+
+              <!-- Optional Interactive Diagram Action Bar -->
+              <div id="diagramSimBar" class="hidden px-4 py-2 border-b border-slate-200/70 dark:border-slate-800/70 bg-sky-500/5 flex flex-wrap items-center justify-between gap-2">
+                <span id="diagramSimHint" class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Try interactive control:</span>
+                <div id="diagramSimControls" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
+
+              <!-- SVG Diagram Mount -->
+              <div id="svgContainer" class="w-full min-h-[330px] sm:min-h-[395px] flex items-center justify-center p-3 sm:p-5 select-none">
+                <!-- Dynamic SVG injected here -->
+              </div>
+
+              <!-- Subtle Anti-Scrape Watermark Strip -->
+              <div class="px-4 py-1.5 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-[10px] font-mono text-slate-400 bg-slate-50/50 dark:bg-slate-950/40">
+                <span>Hover or tap highlighted blocks for plain-English explanations</span>
+                <span>Azure to Scale • Interactive Studio</span>
+              </div>
+
+              <!-- Interactive Hover Tooltip -->
+              <div id="svgTooltip" class="pointer-events-none opacity-0 transition-opacity duration-150 absolute z-20 max-w-xs px-3 py-2 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white text-xs shadow-xl border border-slate-700">
+                <div id="tooltipTitle" class="font-bold text-sky-400 mb-0.5"></div>
+                <div id="tooltipBody" class="text-slate-200 leading-relaxed"></div>
+              </div>
+            </div>
+
+            <!-- Step Scrubber & Playback Controls -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5 flex flex-col gap-3">
+              <div id="stepPillsContainer" class="flex items-center gap-1.5"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="prevStepBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    Prev
+                  </button>
+                  <button id="playPauseBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white transition-colors flex items-center gap-1.5 shadow-xs">
+                    <svg id="playIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    <span id="playPauseLabel">Auto-Play</span>
+                  </button>
+                  <button id="nextStepBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center gap-1">
+                    Next
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <button id="replayBtn" title="Replay from Step 1" class="p-1.5 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-3 text-xs font-mono text-slate-500">
+                  <span id="stepCounterLabel">Step 1 of 4</span>
+                  <span class="hidden sm:inline text-slate-400">← → keys</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Cloud Blueprint (Tab 1), Easy Story (Tab 2), Quick Check (Tab 3) -->
+          <div class="xl:col-span-5 flex flex-col gap-4">
+            <!-- Mode Switcher Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-inner">
+              <button data-deck-mode="azure" class="deck-tab-btn px-2.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                <span class="opacity-80">⚙️</span>
+                <span>1. Cloud Blueprint</span>
+              </button>
+              <button data-deck-mode="story" class="deck-tab-btn px-2.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                <span class="opacity-80">💡</span>
+                <span>2. Easy Story</span>
+              </button>
+              <button data-deck-mode="check" class="deck-tab-btn px-2.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                <span class="opacity-80">✅</span>
+                <span>3. Quick Check</span>
+              </button>
+            </div>
+
+            <!-- Main Narrative Card -->
+            <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-5 shadow-md shadow-slate-950/5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="stepBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">STEP 01</span>
+                  <span id="stepTag" class="text-xs font-mono text-slate-500 dark:text-slate-400">Concept Overview</span>
+                </div>
+                <span id="deckModePill" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Architecture</span>
+              </div>
+
+              <h2 id="stepHeading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                Step Heading
+              </h2>
+
+              <!-- Tab 1: Cloud Blueprint (How Azure Works) -->
+              <div id="deckAzurePanel" class="space-y-3.5">
+                <div class="rounded-xl border border-sky-500/20 bg-sky-500/6 p-3.5">
+                  <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
+                    How Azure Does It
+                  </div>
+                  <p id="stepDescription" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+                </div>
+                <ul id="stepBullets" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"></ul>
+              </div>
+
+              <!-- Tab 2: Easy Story (Real-Life Analogy) -->
+              <div id="deckStoryPanel" class="hidden space-y-3.5">
+                <div class="rounded-xl border border-indigo-500/25 bg-gradient-to-br from-indigo-500/10 to-sky-500/5 p-4">
+                  <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5 flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>Real-Life Analogy (Zero Tech Jargon)</span>
+                  </div>
+                  <p id="stepAnalogy" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5">
+                  <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                    In Plain English
+                  </div>
+                  <p id="stepPlainEnglish" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <!-- Tab 3: Instant 1-Question Module Check -->
+              <div id="deckCheckPanel" class="hidden space-y-3">
+                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  Verify This Module Before Moving On
+                </div>
+                <p id="miniCheckQuestion" class="text-sm font-semibold text-slate-900 dark:text-white leading-snug"></p>
+                <div id="miniCheckOptions" class="space-y-2"></div>
+                <div id="miniCheckFeedback" class="hidden p-3 rounded-xl text-xs leading-relaxed border"></div>
+              </div>
+
+              <!-- Shared Jargon Decoder Strip (available in Tab 1 & Tab 2) -->
+              <div id="stepJargonBox" class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div class="text-[10.5px] font-mono uppercase tracking-wider text-slate-400 mb-2">Tap a cloud word to decode it:</div>
+                <div id="stepJargonChips" class="flex flex-wrap gap-1.5"></div>
+                <div id="inlineJargonMeaning" class="hidden mt-2.5 p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-indigo-500/25 text-xs text-slate-700 dark:text-slate-300"></div>
+              </div>
+            </div>
+
+            <!-- AZ-900 Exam Tip / Trap Callout Card -->
+            <div class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-500/12 to-orange-500/5 p-4 shadow-xs">
+              <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold uppercase tracking-wider mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </span>
+                Remember for the Exam (Cheat Rule)
+              </div>
+              <p id="examTipText" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- Module Footer Navigation -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <button id="prevLessonBtn" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/75 hover:border-sky-500/35 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-left transition-all disabled:opacity-40 disabled:pointer-events-none">
+                <div class="text-[10px] font-mono text-slate-400 uppercase">← Previous Module</div>
+                <div id="prevLessonTitle" class="text-xs font-semibold truncate mt-0.5">None</div>
+              </button>
+              <button id="nextLessonBtn" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/75 hover:border-sky-500/35 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-right transition-all disabled:opacity-40 disabled:pointer-events-none">
+                <div class="text-[10px] font-mono text-sky-500 uppercase">Next Module →</div>
+                <div id="nextLessonTitle" class="text-xs font-semibold truncate mt-0.5">2. Benefits of the cloud</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: CLOUD COST & COMPOSITE SLA SANDBOX ==================== -->
+      <section id="sandboxView" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 mb-2">
+              Interactive FinOps & Reliability Lab
+            </span>
+            <h2 class="text-2xl font-bold tracking-tight">Cloud Cost & Composite SLA Playground</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Slide users, storage, and backup copies to see how real Azure bills and uptime guarantees change in real time.</p>
+          </div>
+          <button id="backToLessonsFromSandbox" class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+            ← Back to Modules
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 space-y-5">
+              <div>
+                <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">1. Pick a Real-World App Type</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button data-preset="ecommerce" class="preset-btn px-3 py-2.5 rounded-xl border text-left transition-all">
+                    <div class="text-xs font-bold">Online Store</div>
+                    <div class="text-[10px] text-slate-400">App Service + SQL</div>
+                  </button>
+                  <button data-preset="serverless" class="preset-btn px-3 py-2.5 rounded-xl border text-left transition-all">
+                    <div class="text-xs font-bold">Event API</div>
+                    <div class="text-[10px] text-slate-400">Functions + Cosmos</div>
+                  </button>
+                  <button data-preset="hybrid" class="preset-btn px-3 py-2.5 rounded-xl border text-left transition-all">
+                    <div class="text-xs font-bold">Hybrid Office</div>
+                    <div class="text-[10px] text-slate-400">VMSS + ExpressRoute</div>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-medium">2. Monthly Visitors (MAU)</span>
+                  <span id="mauValueLabel" class="font-mono font-bold text-sky-500">50,000 users</span>
+                </div>
+                <input id="mauSlider" type="range" min="5000" max="500000" step="5000" value="50000" class="w-full accent-sky-500 cursor-pointer" />
+                <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                  <span>5K (Startup)</span>
+                  <span>250K (Growing)</span>
+                  <span>500K (Viral)</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-medium">3. Stored Files & Photos (GB)</span>
+                  <span id="storageValueLabel" class="font-mono font-bold text-sky-500">250 GB</span>
+                </div>
+                <input id="storageSlider" type="range" min="50" max="5000" step="50" value="250" class="w-full accent-sky-500 cursor-pointer" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium mb-2">4. Backup Copy Strategy (Redundancy)</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button data-red="LRS" class="red-btn px-3 py-2 rounded-xl border text-center text-xs font-mono font-semibold">LRS (1 Bldg)</button>
+                  <button data-red="ZRS" class="red-btn px-3 py-2 rounded-xl border text-center text-xs font-mono font-semibold">ZRS (3 Bldgs)</button>
+                  <button data-red="GRS" class="red-btn px-3 py-2 rounded-xl border text-center text-xs font-mono font-semibold">GRS (2 Cities)</button>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-semibold">1-Year Azure Reservations</div>
+                  <div class="text-[11px] text-slate-400">Commit for 1 year to cut compute cost ~32%</div>
+                </div>
+                <input id="reservedToggle" type="checkbox" class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4">
+                <div class="text-[11px] font-mono text-slate-400 uppercase">Est. Monthly Bill (OpEx)</div>
+                <div id="estMonthlyCost" class="text-2xl font-bold font-mono text-sky-500 mt-1">$248/mo</div>
+                <div id="estCostPerUser" class="text-[11px] text-slate-400 mt-1">$0.0050 per visitor</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4">
+                <div class="text-[11px] font-mono text-slate-400 uppercase">Composite SLA</div>
+                <div id="estCompositeSla" class="text-2xl font-bold font-mono text-emerald-500 mt-1">99.98%</div>
+                <div id="estDowntime" class="text-[11px] text-slate-400 mt-1">~8.7 min max downtime/mo</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4">
+                <div class="text-[11px] font-mono text-slate-400 uppercase">Cloud Model</div>
+                <div id="estServiceModel" class="text-lg font-bold text-indigo-500 dark:text-indigo-400 mt-1">PaaS (Managed)</div>
+                <div id="estMgmtOverhead" class="text-[11px] text-slate-400 mt-1">Zero OS patching required</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Building Blocks & Monthly Breakdown</h3>
+                <span id="sandboxPresetBadge" class="text-xs font-mono text-sky-500">Online Store</span>
+              </div>
+              <div id="sandboxServicesList" class="space-y-2.5"></div>
+              <div id="sandboxPlainTakeaway" class="p-3 rounded-xl bg-sky-500/8 border border-sky-500/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: MODULE 15 FULL 20-QUESTION EXAM ==================== -->
+      <section id="quizView" class="hidden flex-1 max-w-[1060px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                Module 15 • AZ-900 Capstone
+              </span>
+              <span class="text-xs font-mono text-slate-400">Passing Score: 700 / 1000 (70%)</span>
+            </div>
+            <h2 class="text-2xl font-bold tracking-tight">Final Review & Full Practice Exam</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">20 scenario-based AZ-900 questions covering Act I, Act II, and Act III.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleTimerBtn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span id="examTimerDisplay">Timer: Off</span>
+            </button>
+            <button id="resetExamBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+              Reset Exam
+            </button>
+            <button id="backToLessonsFromQuiz" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+              ← Back to Modules
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">AZ-900 Scaled Score</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="scaledScoreVal" class="text-2xl font-bold font-mono text-sky-500">0</span>
+              <span class="text-xs font-mono text-slate-400">/ 1000</span>
+              <span id="passFailBadge" class="ml-auto text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">IN PROGRESS</span>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Act I: Cloud Concepts</div>
+            <div id="part1ScoreText" class="text-base font-bold font-mono text-slate-800 dark:text-slate-100 mt-1">0 / 6 Correct</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Modules 1–4 (25–30%)</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Act II: Architecture</div>
+            <div id="part2ScoreText" class="text-base font-bold font-mono text-slate-800 dark:text-slate-100 mt-1">0 / 8 Correct</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Modules 5–10 (35–40%)</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Act III: Mgmt & Security</div>
+            <div id="part3ScoreText" class="text-base font-bold font-mono text-slate-800 dark:text-slate-100 mt-1">0 / 6 Correct</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Modules 11–14 (30–35%)</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap gap-1.5" id="examDomainFilters">
+            <button data-domain="all" class="domain-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500 text-white">All 20 Questions</button>
+            <button data-domain="Part 1" class="domain-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Act I: Cloud Concepts</button>
+            <button data-domain="Part 2" class="domain-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Act II: Architecture</button>
+            <button data-domain="Part 3" class="domain-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Act III: Mgmt & Gov</button>
+          </div>
+          <span id="quizScoreBadge" class="text-xs font-mono text-slate-500">Answered: 0 / 20</span>
+        </div>
+
+        <div id="quizQuestionPills" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="quizLessonRef" class="text-xs font-mono text-sky-500 font-semibold">Act I • Module 1</span>
+            <span id="quizCounter" class="text-xs font-mono text-slate-400">Question 1 of 20</span>
+          </div>
+
+          <h3 id="quizQuestionText" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-5"></h3>
+
+          <div id="quizOptionsContainer" class="space-y-2.5"></div>
+
+          <div id="quizExplanationBox" class="hidden mt-5 p-4 rounded-xl border border-sky-500/30 bg-sky-500/10 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <div class="font-mono font-bold text-sky-600 dark:text-sky-400 uppercase text-xs mb-1">Plain-English Breakdown & Exam Rule</div>
+            <p id="quizExplanationText"></p>
+          </div>
+
+          <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <button id="prevQuizBtn" class="px-4 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">
+              ← Previous Question
+            </button>
+            <button id="nextQuizBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Jargon Decoder Modal -->
+  <div id="glossaryModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[85vh] rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-lg">Cloud Jargon Decoder</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Scary cloud words translated into plain everyday English.</p>
+        </div>
+        <button id="closeGlossaryBtn" aria-label="Close Glossary" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div class="px-5 pt-4">
+        <input id="glossarySearchInput" type="search" placeholder="Search a word (e.g. VM, DNS, Latency, SLA, RBAC)..." class="allow-select w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div id="glossaryList" class="flex-1 overflow-y-auto p-5 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/engine/app.js"></script>
+</body>
+</html>
